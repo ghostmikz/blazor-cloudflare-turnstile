@@ -1,35 +1,30 @@
-# Blazor + Cloudflare Turnstile (.NET 10)
+# Blazor Cloudflare Turnstile
 
-This is a test implementation of Cloudflare Turnstile integration within a Blazor application.
+A Blazor login page protected by Cloudflare Turnstile, a captcha service.
 
-## 🔐 Security Configuration
+## How it works
 
-This project uses **.NET User Secrets** to manage sensitive API keys. **Do not** hardcode keys in `appsettings.json` or source code.
+1. The login page shows the Turnstile widget.
+2. The visitor passes the check and the page gets a token.
+3. The server sends the token to Cloudflare to confirm it.
 
-### Local Setup
-To run this project locally, you must add your Cloudflare credentials to your local secret store:
+## Built with
 
-```bash
-# Initialize secrets
-dotnet user-secrets init
+.NET 10, Blazor and Cloudflare Turnstile.
 
-# Add your Cloudflare keys
-dotnet user-secrets set "Cloudflare:SiteKey" "0x4AAAAAACLNN4t7ZDjZJiMe"
-dotnet user-secrets set "Cloudflare:SecretKey" "0x4AAAAAACLNN-3e7myRsq_Rr4yzDtC-5H8"
-```
+## Run
 
-## 🚀 How it Works
-1. **Frontend:** The Blazor component renders the Turnstile widget using the `SiteKey`.
-2. **Challenge:** The user completes the "I am not a robot" challenge.
-3. **Backend:** The resulting token is sent to the server and verified against Cloudflare's API using the `SecretKey`.
+Needs the .NET 10 SDK and your own Turnstile keys from the Cloudflare dashboard.
 
-## 🛠️ Tech Stack
-* **Framework:** .NET 10 (Blazor)
-* **Captcha:** Cloudflare Turnstile
-* **Configuration:** Microsoft.Extensions.Configuration (User Secrets)
+1. Put your site key in the `initCaptcha` call in `Components/Pages/Login.razor`.
+2. Save your secret key with .NET User Secrets, so it stays out of the code:
+   ```bash
+   dotnet user-secrets init
+   dotnet user-secrets set "CloudflareTurnstile:SecretKey" "<your secret key>"
+   ```
+3. Start the app:
+   ```bash
+   dotnet watch
+   ```
 
-## 🏗️ Development
-Run the application:
-```bash
-dotnet watch
-```
+The demo login is `admin` / `password`. The page also has a debug button that skips the captcha, so remove it before real use.
